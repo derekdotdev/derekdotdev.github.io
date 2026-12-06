@@ -7,7 +7,11 @@ const URL_PATTERN = /(?:href|src)=["']([^"']+)["']/g;
 function getHtmlFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
-    return entry.isDirectory() ? getHtmlFiles(path) : path.endsWith(".html") ? [path] : [];
+    return entry.isDirectory()
+      ? getHtmlFiles(path)
+      : path.endsWith(".html")
+        ? [path]
+        : [];
   });
 }
 
@@ -17,7 +21,8 @@ function isInternalUrl(url) {
 
 function getTargetPath(url) {
   const pathname = decodeURIComponent(url.split(/[?#]/, 1)[0]);
-  const relativePath = pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
+  const relativePath =
+    pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
   const target = join(DIST_DIR, relativePath);
 
   if (existsSync(target) && statSync(target).isFile()) return target;
@@ -49,4 +54,6 @@ if (brokenLinks.length > 0) {
   process.exit(1);
 }
 
-console.log(`Checked internal links in ${getHtmlFiles(DIST_DIR).length} HTML files.`);
+console.log(
+  `Checked internal links in ${getHtmlFiles(DIST_DIR).length} HTML files.`,
+);
