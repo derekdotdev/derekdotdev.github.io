@@ -49,4 +49,23 @@ The active site lives entirely in `src/` and is organized from high-level compos
 - Add the latest resume under `src/assets/`, then update its import in `src/pages/index.astro`
   and download filename in `src/components/ResumeLink.astro`.
 
+## Preview the resume PDF
+
+Download `resume.json` from the private resume-master repository. Keep both the
+source and the preview outside this repository. In a bullet, use `**text**` for
+bold emphasis.
+
+```sh
+# On Ubuntu or WSL:
+sudo apt-get install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+python3 -m venv "$HOME/.venvs/resume-export"
+. "$HOME/.venvs/resume-export/bin/activate"
+python3 -m pip install -r scripts/resume/requirements.txt
+npm run resume:pdf -- /path/to/resume.json /path/to/resume-preview.pdf
+```
+
+Open the preview and check the page breaks and links before publishing. The
+export command writes only to the specified path and does not deploy anything.
+`npm test` exercises the exporter with sample content and requires WeasyPrint.
+
 The site is deployed to GitHub Pages by `.github/workflows/deploy.yml` whenever `main` changes.
